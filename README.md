@@ -73,20 +73,6 @@ All code needed to reproduce the reported results is in this repository; the dat
 
 If you use this code, please cite the paper (the reference will be updated after publication):
 
-```bibtex
-@article{wahab2026fogchainids,
-  author  = {Wahab, Sheikh Abdul and Saadia, Ayesha and Tariq, Noshina and Rana, Muhammad Rizwan Rashid},
-  title   = {{FogChain-IDS}: Scalable and Privacy-Preserving Federated Intrusion Detection With Accountable Robust Aggregation Under Secure Aggregation},
-  journal = {IEEE Transactions on Information Forensics and Security},
-  year    = {2026},
-  note    = {Under review}
-}
-```
-
-## Contact
-
-Ayesha Saadia (corresponding author), Faculty of Computing and Artificial Intelligence, Air University, Islamabad, Pakistan — ayeshasaadia23@gmail.com
-
 ## License
 
 Released under the MIT License (see `LICENSE`).
