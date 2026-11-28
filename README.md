@@ -2,9 +2,6 @@
 
 **Scalable and Privacy-Preserving Federated Intrusion Detection With Accountable Robust Aggregation Under Secure Aggregation**
 
-Sheikh Abdul Wahab, Ayesha Saadia, Noshina Tariq, Muhammad Rizwan Rashid Rana
-*Manuscript submitted to IEEE Transactions on Information Forensics and Security.*
-
 FogChain-IDS is a client–fog–cloud federated intrusion-detection framework for smart-city IoT. Client updates stay hidden by secure aggregation, yet every fog can still audit them, the federation can name the clients that poisoned it, and a poisoned model can be repaired without plaintext history:
 
 - **Commit-then-reveal sketches.** Each client commits to its clipped update on its fog's ledger; only then is a random projection derived from the hash of that ledger block, and the client sends a 256-dimensional sketch of its update.
