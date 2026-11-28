@@ -1,133 +1,92 @@
-[README_FogChain.md](https://github.com/user-attachments/files/35547995/README_FogChain.md)
 # FogChain-IDS
 
-**FogChain-IDS: Scalable and Privacy-Preserving Federated Intrusion Detection With Accountable Robust Aggregation Under Secure Aggregation**
+**Scalable and Privacy-Preserving Federated Intrusion Detection With Accountable Robust Aggregation Under Secure Aggregation**
 
-## Overview
+Sheikh Abdul Wahab, Ayesha Saadia, Noshina Tariq, Muhammad Rizwan Rashid Rana
+*Manuscript submitted to IEEE Transactions on Information Forensics and Security.*
 
-FogChain-IDS is a **client → fog → cloud** federated intrusion-detection framework. It detects poisoning **while client updates stay hidden under secure aggregation**, records evidence on a permissioned blockchain, and uses that ledger to **find attackers after the fact and recover the model**.
+FogChain-IDS is a client–fog–cloud federated intrusion-detection framework for smart-city IoT. Client updates stay hidden by secure aggregation, yet every fog can still audit them, the federation can name the clients that poisoned it, and a poisoned model can be repaired without plaintext history:
 
-### One FogChain round
+- **Commit-then-reveal sketches.** Each client commits to its clipped update on its fog's ledger; only then is a random projection derived from the hash of that ledger block, and the client sends a 256-dimensional sketch of its update.
+- **Sketch audit under secure aggregation.** The fog checks cohort-relative root trust, a sketch-verified norm bound and the consistency between the sketches and the securely aggregated sum (with group testing to isolate clients that lie about their sketch).
+- **Accountability.** Per-round audit evidence is written to hash-chained fog ledgers anchored in a PBFT-agreed cloud chain; a CUSUM test accuses persistent attackers and estimates the onset of the attack, and anyone holding the ledger can recompute both.
+- **Recovery.** Revert to the ledger change point, or roll back and replay the logged schedule without the accused clients.
 
-1. Sampled clients train locally (FedProx), **clip** their update and optionally add **distributed DP noise**.
-2. Each client commits to its update with a signed `SHA-256` commitment, which its fog writes to the **fog chain**.
-3. **Commit-then-reveal sketching:** the random sketch matrix *P* is derived from the hash of the commitment block, and clients send the sketch *s = P·u*.
-4. **Sketch audit** (the same at every fog, recorded on the ledger):
-   - cohort-relative **root trust**, scored against a root update computed on a small clean set
-   - noise-aware **norm bound**
-   - **sketch consistency** check (catches clients that lie about their sketch)
-   - **CUSUM** sequential attribution across rounds
-5. Fogs aggregate under **secure aggregation**; the cloud aggregates the fog sums with FedAvgM and finalises blocks with **PBFT** among fogs.
+## Repository contents
 
-### Security building blocks (pure NumPy + `cryptography`, unit-tested)
-
-- **Secure aggregation:** Bonawitz-style double masking over Z₂⁶⁴, with X25519 pairwise masks, private self-masks, and Shamir t-of-g shares, so a fog can handle clients that drop out or are rejected without ever seeing an individual update.
-- **Client-level differential privacy:** clipping plus distributed Gaussian noise, tracked with an RDP accountant (subsampled Gaussian).
-- **Permissioned blockchain:** one hash-chained, Merkle-rooted ledger per fog plus a cloud chain, Ed25519 signatures and PBFT finality.
-
-### Models
-
-- **FTT-lite** (federated backbone): a small FT-Transformer with about 110k parameters, small enough to run on a gateway.
-- **Hybrid CNN-BiLSTM-Attention** from our earlier ITC paper, kept as a centralized reference.
-- Centralized baselines: LR, RF, XGBoost, LightGBM, and an FTT + XGB + LGBM soft-voting ensemble tuned on validation only.
-
-## Key Results
-
-Poisoning, attribution and recovery results use 100 clients and 3 seeds on CICIoT2023 and TON_IoT.
-
-| Finding | Result |
+| Path | Content |
 |---|---|
-| Poisoning robustness | **Best average rank** among 8 aggregation rules under 6 attacks (2.00 on CICIoT2023, 2.06 on TON_IoT; Friedman p < 10⁻⁸) |
-| Backdoor attack success rate | **2.2% / 2.6%** (CICIoT2023 / TON_IoT) vs **68% / 96%** with a norm bound |
-| Honest updates discarded | 2.6% – 4.1% |
-| Attacker attribution (CUSUM on the ledger) | mean F1 **0.98** |
-| Rollback + replay | about **18%** of retraining cost, matches an oracle (backdoor ASR 85.3% → 3.5%) |
-| Clean federation, 100 clients (macro-F1) | CICIoT2023 **0.838** vs FedAvg 0.816 · TON_IoT 0.914 vs 0.916 · UNSW-NB15 0.439 vs 0.416 |
-| 30% client drop-out during SecAgg | macro-F1 0.801 ± 0.005, within seed variance |
-| Membership inference (LiRA) | AUC **0.496**, no measurable leakage |
-| Client-level DP (1000 clients) | macro-F1 0.663 at ε = 13.8 · 0.603 at ε = 5.7 (δ = 10⁻⁵) |
-| Zero-day (k-NN on embeddings) | AUROC 0.856 (unseen web attacks) · 0.923 (unseen spoofing) |
-| Overhead | 10–15% slower than FedAvg end to end · 855 kB upload per client · model 0.44 MB (0.15 MB int8), < 2 ms per flow on one CPU thread |
-
-**Limitations:** the audit-aware **adaptive attacker is not detected**, but it lowers macro-F1 by at most 3.2 points. Locally noised sketches still leak (per-sketch ε > 50). Replay is unreliable when attribution is weak (TON_IoT forensic mode).
+| `notebooks/FogChain_IDS.ipynb` | Complete pipeline: data preparation, all experiments, tables and figures of the paper |
+| `results/SHARE_ALL_medium.txt` | Summary tables of the run reported in the paper (`PROFILE='medium'`, seeds 42–44) |
+| `docs/FogChain-IDS_Supplementary.pdf` | Supplementary material: architecture, training, data splits and environment (T-IFS deep-learning checklist) |
+| `requirements.txt` | Exact package versions of the run reported in the paper |
 
 ## Datasets
 
-All datasets are downloaded automatically from Kaggle (`kagglehub`). Preprocessing is **leakage-controlled**: duplicates and label conflicts are removed before splitting, and every transform is fitted on training data only.
+All datasets are public and are downloaded by the notebook through `kagglehub`:
 
-| Name | Description |
-|---|---|
-| **CICIoT2023** | All CSV files streamed: per-family sample (≤200k rows) plus a 1% natural-distribution pool, 7 families, capped at 60k rows per class |
-| **TON_IoT** | Network train-test file. IPs, ports, timestamps and free-text fields removed; stratified split |
-| **TON_IoT-T** | Same data with a class-wise **temporal** split (earliest 70% / next 15% / latest 15%), used as a drift test |
-| **UNSW-NB15** | Official train/test partition (test rows also seen in training are removed) |
+| Dataset | Source | Use in the paper |
+|---|---|---|
+| CICIoT2023 | Canadian Institute for Cybersecurity, University of New Brunswick | main dataset (7 families) |
+| TON_IoT (network) | UNSW Canberra | second poisoning/recovery dataset (10 classes) |
+| UNSW-NB15 | UNSW Canberra | official split (10 classes) |
 
-## Experiments
+The notebook removes duplicates and conflicting labels before splitting, fits every transform on the training split only, and keeps the splits fixed across seeds (see Section VI-A of the paper and Section III of the supplementary material).
 
-| Part | Content |
-|---|---|
-| **0b** | Smoke test (2–4 min): every defense, attack, DP mode and forensic path on synthetic data |
-| **A** | Centralized baselines, every dataset × seed (balanced test; natural test as well for CICIoT2023) |
-| **B** | Scalability: **20 / 100 / 400 / 1000 clients** (4–20 fogs) with SecAgg + sketch audit + ledger + PBFT, compared with flat FedAvg; client drop-out study |
-| **C** | Poisoning: 10 attacks × 11 defenses, plus ablations and a non-IID severity study (α ∈ {0.1, 0.5, 1.0}) |
-| **D** | Ledger forensics: CUSUM attribution, change-point estimate, recovery (Revert / Heal / FedRecover / rollback-replay) |
-| **E** | Evasion: L∞-PGD, **problem-space PGD**, CW + restarts, AutoAttack, transfer to tree ensembles, surrogate-adaptive attack; federated adversarial training |
-| **F** | Privacy: client-level DP (σ ∈ {0, 0.8, 1.0, 1.5}, 1000 clients), audit-vs-privacy trade-off (sketch noise), **LiRA** membership inference, gradient inversion |
-| **G** | Zero-day detection (leave-one-family-out): MSP, energy, Mahalanobis, k-NN |
-| **H** | Resources: communication, PBFT latency, SecAgg cost, hierarchical vs flat ledger, edge cost (int8, CPU latency, ONNX / TorchScript, Raspberry Pi script) |
-| **I** | Propositions (tamper evidence, sketch consistency, …) and their numerical checks |
+## How to reproduce
 
-**Attacks:** label flip, sign flip (−5×), scaling (10×), Gaussian, ALIE, Min-Max, IPM, backdoor, **adaptive** (audit-aware), **sketch-lie**, nullspace.
+The code was developed and run on **Google Colab with one NVIDIA T4 GPU** (Python 3.13.18, PyTorch 2.14.1, scikit-learn 1.6.1, XGBoost 3.4.1, LightGBM 4.6.0).
 
-**Defenses in the notebook:** FedAvg, Median, Trimmed Mean, Multi-Krum, FLTrust, FLAME, DnC, FreqFed, FLDetector-lite, NormBound and **FogChain (ours)**. The paper reports eight of them: FedAvg, Median, FLTrust, FLAME, DnC, FreqFed, NormBound (RoFL-style) and FogChain-IDS.
-FogChain only sees sketches, commitments and fog sums. Most baselines are *given* plaintext updates, a setting that favours them over FogChain.
+1. Open `notebooks/FogChain_IDS.ipynb` in Colab and select a GPU runtime.
+2. Add a Kaggle API key as Colab *Secrets* (`KAGGLE_USERNAME`, `KAGGLE_KEY`) or upload `kaggle.json` to `MyDrive/`.
+3. In the configuration cell choose a profile:
 
-## Repository Structure
+   | `PROFILE` | What it runs | T4 time |
+   |---|---|---|
+   | `'quick'` | whole pipeline, CICIoT2023 only, one seed | ≈ 8–10 h |
+   | `'medium'` | **results of the paper**: 3 datasets, 3 seeds | ≈ 30–40 h (≈ 12–15 h on A100/L4) |
+   | `'paper'`, `'full'` | larger grids (4 datasets, more rounds and clients) | 60 h + |
 
-```
-├── FogChain_IDS_SmartCity_v4.2_final_tables.ipynb   # Full pipeline (Parts 0–I + summary tables)
-└── README.md
-```
+4. *Runtime → Run all*. Results, models and checkpoints are cached in `MyDrive/FogChain_IDS/`; if Colab disconnects, run all cells again and the notebook resumes where it stopped.
+5. Each part writes its tables to `MyDrive/FogChain_IDS/results/` (CSV), its figures to `figures/` and a text summary to `share/SHARE_<part>.txt`. `share/SHARE_ALL.txt` contains all summary tables; compare it with `results/SHARE_ALL_medium.txt` in this repository.
 
-## Quick Start (Google Colab)
+`SMOKE_TEST = True` (default) first runs a 3–5 minute synthetic end-to-end test of every code path; set it to `False` once it has passed.
 
-1. Open the notebook in Colab with a GPU (T4 or better).
-2. Edit the **CONFIG** cell:
-   - `PROFILE`: `'quick'` | `'medium'` (paper results) | `'paper'` | `'full'`
-   - `BACKBONE`: `'ftt'` (default) or `'hybrid'`
-   - `SMOKE_TEST = True` runs the 2–4 min end-to-end check first (recommended)
-3. `Runtime → Run all` and allow Google Drive access.
-
-Everything is saved to `MyDrive/FogChain_IDS/`. With `RESUME = True`, finished runs are cached, so an interrupted session continues where it stopped.
-*Optional:* if `MyDrive/CMES_IoT_IDS_v3_full` exists, the CICIoT2023 sample from our ITC paper is reused.
-
-## Key Settings
+### Main settings
 
 | Setting | Value |
 |---|---|
-| Clients / fogs | 20/4 · 100/5 · 400/10 · 1000/20 |
-| Rounds | 100 – 200 |
-| Client fraction per round | 0.10 (10–100 clients) |
-| Dirichlet α | 0.5 |
-| FedProx μ / server momentum | 0.01 / 0.5 |
-| Sketch dimension *k* | 256 |
-| CUSUM drift / threshold | 2.5 / 8.0 |
-| Poisoning | 40 rounds, attack starts at round 10 |
-| DP δ | 1e-5 |
+| Backbone | FT-Transformer (3 blocks, d = 64, 4 heads, 106,695 parameters) |
+| Federation | Dirichlet α = 0.5; 20 / 100 / 400 clients with 4 / 5 / 10 fogs; 10% of clients per round |
+| Local training | AdamW, cosine LR from 2e-3, 2 local epochs (20–60 steps), FedProx μ = 0.01, server momentum 0.5 |
+| Audit | sketch k = 256, κ = 3, norm slack 1.25, CUSUM δ = 2.5, h = 8 |
+| Poisoning | 20% malicious clients from round 10 of 30; seeds 42, 43, 44 |
+| Secure aggregation | X25519 key agreement, Shamir sharing, masks over Z_2^64, Ed25519 signatures |
 
-## Outputs
+The complete list of hyperparameters is in the supplementary material.
 
-- `FogChain_IDS/results/`: all result tables (CSV) and the paper summary tables
-- `FogChain_IDS/figures/`: all figures
-- `FogChain_IDS/models/`: trained models; ONNX / TorchScript exports and the Raspberry Pi benchmark script
+## Code and data availability
 
-## Requirements
+All code needed to reproduce the reported results is in this repository; the datasets are available from their original providers.
 
-Python 3.10+, PyTorch, scikit-learn (≥1.3, for HDBSCAN), XGBoost, LightGBM, cryptography, scipy, pandas, numpy, matplotlib, pyarrow, onnx, onnxscript, kagglehub. Missing packages are installed automatically.
+## Citation
 
-## Changelog
+If you use this code, please cite the paper (the reference will be updated after publication):
 
-- **v4.2 (2026-11-27):** table fixes only (ablation table restricted to CICIoT2023, attribution-vs-scale table restricted to 20% attackers, LiRA without DP); no experiment re-run.
-- **v4.1 (2026-11-26):** noise-aware norm bound for noisy sketches; fixes to DP training (server step, constant client LR); Parts D and F recomputed.
-- **v4:** new audit (cohort-relative root trust, sketch-verified norm bound, CUSUM), new DP mode and poisoning protocol.
+```bibtex
+@article{wahab2026fogchainids,
+  author  = {Wahab, Sheikh Abdul and Saadia, Ayesha and Tariq, Noshina and Rana, Muhammad Rizwan Rashid},
+  title   = {{FogChain-IDS}: Scalable and Privacy-Preserving Federated Intrusion Detection With Accountable Robust Aggregation Under Secure Aggregation},
+  journal = {IEEE Transactions on Information Forensics and Security},
+  year    = {2026},
+  note    = {Under review}
+}
+```
 
+## Contact
+
+Ayesha Saadia (corresponding author), Faculty of Computing and Artificial Intelligence, Air University, Islamabad, Pakistan — ayeshasaadia23@gmail.com
+
+## License
+
+Released under the MIT License (see `LICENSE`).

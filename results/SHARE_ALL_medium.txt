@@ -1,0 +1,572 @@
+##### FogChain-IDS v4.2 | PROFILE=medium | summary tables of the run reported in the paper (the first lines are the smoke-test log) #####
+  ✓ defense FedAvg rejected/round 0.0
+  ✓ defense Median rejected/round 0.0
+  ✓ defense TrimmedMean rejected/round 0.0
+  ✓ defense MultiKrum rejected/round 3.0
+  ✓ defense FLTrust rejected/round 1.0
+  ✓ defense FLAME rejected/round 3.7
+  ✓ defense DnC rejected/round 2.0
+  ✓ defense FreqFed rejected/round 3.0
+  ✓ defense FLDetector-lite rejected/round 0.0
+  ✓ defense NormBound rejected/round 0.0
+  ✓ defense FogChain (ours) rejected/round 0.3
+  ✓ defense FogChain w/o root trust rejected/round 1.3
+  ✓ defense FogChain w/o CUSUM rejected/round 0.3
+  ✓ defense FogChain w/o consistency rejected/round 0.3
+  ✓ defense FogChain w/o norm bound rejected/round 0.3
+  ✓ defense FogChain fixed-P rejected/round 1.0
+  ✓ defense FedAvg+Ledger rejected/round 0.0
+  ✓ attack label_flip accused 0 mF1 0.108
+  ✓ attack sign_flip accused 3 mF1 0.732
+  ✓ attack scaling accused 3 mF1 0.620
+  ✓ attack gaussian accused 3 mF1 0.743
+  ✓ attack alie accused 2 mF1 0.696
+  ✓ attack minmax accused 0 mF1 0.734
+  ✓ attack ipm accused 2 mF1 0.554
+  ✓ attack backdoor accused 0 mF1 0.744
+  ✓ attack adaptive_mad accused 0 mF1 0.275
+  ✓ attack sketch_lie accused 3 mF1 0.729
+  ✓ attack nullspace accused 3 mF1 0.708
+  ✓ DP mode σ=1 eps 5.8
+  ✓ DP mode σ=0 + sketch noise 
+  ✓ forensic + attribution + FedRecover accused 4 r0 0 cost 33
+  ✓ rollback + replay 
+  ✓ FL-AT + PS/Linf/targeted PGD 
+  ✓ LiRA metrics with a NaN model 
+SMOKE TEST PASSED in 4.9 min
+
+##### FogChain-IDS v4.2 | PROFILE=medium | CHECKPOINT A #####
+
+--- A CICIoT2023 balanced ---
+                Model  n_seeds        Accuracy              F1        F1_macro             MCC
+  Logistic Regression        3 0.7547 ± 0.0000 0.7557 ± 0.0000 0.6867 ± 0.0000 0.7086 ± 0.0000
+        Random Forest        3 0.9199 ± 0.0002 0.9199 ± 0.0002 0.8990 ± 0.0002 0.9042 ± 0.0002
+              XGBoost        3 0.9233 ± 0.0002 0.9234 ± 0.0001 0.9019 ± 0.0003 0.9084 ± 0.0002
+             LightGBM        3 0.9231 ± 0.0000 0.9232 ± 0.0000 0.9020 ± 0.0005 0.9081 ± 0.0000
+CNN-BiLSTM-Attn (ITC)        3 0.9150 ± 0.0011 0.9161 ± 0.0011 0.8883 ± 0.0007 0.8989 ± 0.0013
+       FTT-lite (new)        3 0.9066 ± 0.0007 0.9082 ± 0.0007 0.8771 ± 0.0011 0.8894 ± 0.0008
+    FTT+GBDT ensemble        3 0.9236 ± 0.0003 0.9236 ± 0.0003 0.9026 ± 0.0005 0.9087 ± 0.0003
+
+--- A CICIoT2023 natural ---
+                Model  n_seeds        Accuracy              F1        F1_macro             MCC
+  Logistic Regression        3 0.9768 ± 0.0000 0.9796 ± 0.0000 0.5824 ± 0.0000 0.8801 ± 0.0000
+        Random Forest        3 0.9952 ± 0.0000 0.9955 ± 0.0000 0.8263 ± 0.0008 0.9741 ± 0.0001
+              XGBoost        3 0.9957 ± 0.0000 0.9959 ± 0.0000 0.8203 ± 0.0010 0.9764 ± 0.0001
+             LightGBM        3 0.9956 ± 0.0000 0.9959 ± 0.0000 0.8197 ± 0.0020 0.9761 ± 0.0002
+CNN-BiLSTM-Attn (ITC)        3 0.9937 ± 0.0003 0.9943 ± 0.0003 0.7751 ± 0.0016 0.9662 ± 0.0016
+       FTT-lite (new)        3 0.9938 ± 0.0004 0.9945 ± 0.0004 0.7657 ± 0.0036 0.9665 ± 0.0022
+    FTT+GBDT ensemble        3 0.9958 ± 0.0001 0.9960 ± 0.0001 0.8324 ± 0.0075 0.9770 ± 0.0004
+
+--- A TON_IoT balanced ---
+                Model  n_seeds        Accuracy              F1        F1_macro             MCC
+  Logistic Regression        3 0.8564 ± 0.0000 0.8603 ± 0.0000 0.7776 ± 0.0000 0.8286 ± 0.0000
+        Random Forest        3 0.9762 ± 0.0002 0.9762 ± 0.0002 0.9481 ± 0.0004 0.9713 ± 0.0002
+              XGBoost        3 0.9798 ± 0.0001 0.9804 ± 0.0001 0.9514 ± 0.0004 0.9758 ± 0.0001
+             LightGBM        3 0.9797 ± 0.0001 0.9802 ± 0.0001 0.9527 ± 0.0009 0.9757 ± 0.0001
+       FTT-lite (new)        3 0.9686 ± 0.0002 0.9700 ± 0.0001 0.9340 ± 0.0013 0.9625 ± 0.0002
+CNN-BiLSTM-Attn (ITC)        3 0.9718 ± 0.0001 0.9730 ± 0.0002 0.9356 ± 0.0013 0.9663 ± 0.0002
+    FTT+GBDT ensemble        3 0.9792 ± 0.0007 0.9796 ± 0.0006 0.9534 ± 0.0026 0.9751 ± 0.0009
+
+--- A UNSW-NB15 balanced ---
+                Model  n_seeds        Accuracy              F1        F1_macro             MCC
+  Logistic Regression        3 0.6178 ± 0.0000 0.6649 ± 0.0000 0.3507 ± 0.0000 0.4537 ± 0.0000
+        Random Forest        3 0.8011 ± 0.0002 0.8159 ± 0.0002 0.5756 ± 0.0015 0.6598 ± 0.0006
+              XGBoost        3 0.7509 ± 0.0007 0.7822 ± 0.0005 0.5668 ± 0.0051 0.6255 ± 0.0003
+             LightGBM        3 0.7565 ± 0.0012 0.7856 ± 0.0008 0.5738 ± 0.0095 0.6301 ± 0.0013
+       FTT-lite (new)        3 0.6866 ± 0.0018 0.7373 ± 0.0014 0.4840 ± 0.0034 0.5641 ± 0.0017
+CNN-BiLSTM-Attn (ITC)        3 0.6748 ± 0.0015 0.7275 ± 0.0017 0.4727 ± 0.0033 0.5567 ± 0.0003
+    FTT+GBDT ensemble        3 0.7553 ± 0.0156 0.7880 ± 0.0118 0.5823 ± 0.0081 0.6258 ± 0.0102
+
+##### FogChain-IDS v4.2 | PROFILE=medium | CHECKPOINT B #####
+
+--- Scalability ---
+   Dataset         Defense  Dropout  Clients  n_seeds        Accuracy        F1_macro             MCC Natural_F1_macro          Minutes    cost_audit_s   cost_secagg_s   cost_ledger_s     cost_pbft_ms       ledger_MB
+CICIoT2023 FogChain (ours)      0.0       20        3 0.8684 ± 0.0149 0.8332 ± 0.0174 0.8451 ± 0.0164  0.7333 ± 0.0167  8.2622 ± 0.1691 0.5328 ± 0.0204 0.0376 ± 0.0019 0.0539 ± 0.0053 61.5505 ± 0.0628 0.4099 ± 0.0002
+CICIoT2023 FogChain (ours)      0.0      100        3 0.8749 ± 0.0151 0.8375 ± 0.0175 0.8519 ± 0.0168  0.7605 ± 0.0240  7.0907 ± 0.1380 0.5216 ± 0.0071 0.0372 ± 0.0006 0.0525 ± 0.0046 61.8936 ± 0.0401 0.5520 ± 0.0001
+CICIoT2023          FedAvg      0.0      100        3 0.8570 ± 0.0157 0.8163 ± 0.0215 0.8318 ± 0.0190  0.7397 ± 0.0328  6.1593 ± 0.1022 0.0000 ± 0.0000 0.0000 ± 0.0000 0.0000 ± 0.0000  0.0000 ± 0.0000 0.0017 ± 0.0000
+CICIoT2023 FogChain (ours)      0.0      400        3 0.8187 ± 0.0552 0.7719 ± 0.0667 0.7881 ± 0.0607  0.6749 ± 0.0683 15.1563 ± 0.0529 0.5563 ± 0.0129 0.1803 ± 0.0008 0.1968 ± 0.0161 63.6764 ± 0.0638 1.9522 ± 0.0003
+CICIoT2023          FedAvg      0.0      400        3 0.8007 ± 0.0480 0.7423 ± 0.0602 0.7648 ± 0.0554  0.6421 ± 0.0592 13.7193 ± 0.0371 0.0000 ± 0.0000 0.0000 ± 0.0000 0.0000 ± 0.0000  0.0000 ± 0.0000 0.0032 ± 0.0000
+CICIoT2023 FogChain (ours)      0.3      400        3 0.8421 ± 0.0051 0.8005 ± 0.0047 0.8126 ± 0.0055  0.7226 ± 0.0330 15.0918 ± 0.1606 0.5645 ± 0.0194 0.1366 ± 0.0009 0.1878 ± 0.0164 63.6119 ± 0.1360 1.9331 ± 0.0008
+   TON_IoT FogChain (ours)      0.0       20        3 0.9620 ± 0.0024 0.9249 ± 0.0040 0.9545 ± 0.0029              n/a  6.5868 ± 0.1836 0.5273 ± 0.0067 0.0373 ± 0.0006 0.0556 ± 0.0011 61.5744 ± 0.0675 0.4097 ± 0.0002
+   TON_IoT FogChain (ours)      0.0      100        3 0.9530 ± 0.0013 0.9142 ± 0.0053 0.9437 ± 0.0015              n/a  4.4820 ± 0.0903 0.5397 ± 0.0078 0.0379 ± 0.0006 0.0564 ± 0.0003 61.9996 ± 0.0374 0.5517 ± 0.0002
+   TON_IoT          FedAvg      0.0      100        3 0.9550 ± 0.0023 0.9160 ± 0.0037 0.9461 ± 0.0029              n/a  3.5700 ± 0.0919 0.0000 ± 0.0000 0.0000 ± 0.0000 0.0000 ± 0.0000  0.0000 ± 0.0000 0.0017 ± 0.0000
+   TON_IoT FogChain (ours)      0.0      400        3 0.9491 ± 0.0031 0.9079 ± 0.0046 0.9390 ± 0.0038              n/a 14.8224 ± 0.0634 0.5639 ± 0.0059 0.1760 ± 0.0011 0.2037 ± 0.0013 63.6760 ± 0.0285 1.9523 ± 0.0002
+   TON_IoT          FedAvg      0.0      400        3 0.9469 ± 0.0035 0.9043 ± 0.0048 0.9364 ± 0.0042              n/a 13.3660 ± 0.0381 0.0000 ± 0.0000 0.0000 ± 0.0000 0.0000 ± 0.0000  0.0000 ± 0.0000 0.0032 ± 0.0000
+ UNSW-NB15 FogChain (ours)      0.0       20        3 0.6912 ± 0.0581 0.4459 ± 0.0129 0.5487 ± 0.0312              n/a  6.3314 ± 0.2845 0.5323 ± 0.0067 0.0371 ± 0.0012 0.0553 ± 0.0009 61.6311 ± 0.0301 0.4082 ± 0.0027
+ UNSW-NB15 FogChain (ours)      0.0      100        3 0.7052 ± 0.0318 0.4391 ± 0.0094 0.5546 ± 0.0052              n/a  4.6063 ± 0.0652 0.5323 ± 0.0060 0.0375 ± 0.0005 0.0559 ± 0.0009 61.9388 ± 0.0318 0.5519 ± 0.0001
+ UNSW-NB15          FedAvg      0.0      100        3 0.6976 ± 0.0285 0.4156 ± 0.0091 0.5500 ± 0.0120              n/a  3.7079 ± 0.0493 0.0000 ± 0.0000 0.0000 ± 0.0000 0.0000 ± 0.0000  0.0000 ± 0.0000 0.0017 ± 0.0000
+ UNSW-NB15 FogChain (ours)      0.0      400        3 0.7293 ± 0.0326 0.4205 ± 0.0079 0.5622 ± 0.0216              n/a 14.9983 ± 0.1547 0.5756 ± 0.0044 0.1793 ± 0.0042 0.2066 ± 0.0023 63.7455 ± 0.0970 1.9519 ± 0.0002
+ UNSW-NB15          FedAvg      0.0      400        3 0.7331 ± 0.0345 0.3957 ± 0.0307 0.5621 ± 0.0243              n/a 13.5724 ± 0.0904 0.0000 ± 0.0000 0.0000 ± 0.0000 0.0000 ± 0.0000  0.0000 ± 0.0000 0.0032 ± 0.0000
+
+##### FogChain-IDS v4.2 | PROFILE=medium | CHECKPOINT C1_main #####
+Part C main grid finished (the sweep / scale / ablation / non-IID runs follow).
+
+--- C main matrix macro-F1 — CICIoT2023 ---
+      Attack  FedAvg  Median  FLTrust  FLAME    DnC  FreqFed  NormBound  FogChain (ours)
+adaptive_mad  0.8195  0.8251   0.7980 0.7596 0.8096   0.8051     0.8227           0.8027
+        alie  0.8341  0.8400   0.7894 0.8281 0.8316   0.8283     0.8380           0.8499
+    backdoor  0.8325  0.8380   0.7971 0.8222 0.8267   0.7954     0.8375           0.8400
+  label_flip  0.7614  0.8223   0.8106 0.7994 0.8092   0.7473     0.8302           0.8439
+        none  0.8423  0.8431   0.8186 0.8262 0.8259   0.8179     0.8412           0.8345
+   nullspace     NaN     NaN      NaN    NaN    NaN      NaN        NaN           0.8419
+   sign_flip  0.0969  0.8246   0.7950 0.8245 0.7545   0.7824     0.8266           0.8483
+  sketch_lie  0.0969  0.8246   0.7950 0.8245 0.7545   0.7824     0.8266           0.8457
+
+--- Backdoor ASR — CICIoT2023 ---
+        Defense  Backdoor_ASR
+         FedAvg        0.8576
+         Median        0.6937
+        FLTrust        0.0397
+          FLAME        0.7463
+            DnC        0.0557
+        FreqFed        0.6933
+      NormBound        0.6765
+FogChain (ours)        0.0221
+
+--- Detection / honest rejection (mean over attacks) — CICIoT2023 ---
+        Defense  Honest_rejection_rate  Det_precision  Det_recall
+            DnC                 0.1521         0.4104      0.6022
+          FLAME                 0.3260         0.1698      0.3828
+        FLTrust                 0.2684         0.2536      0.5670
+         FedAvg                 0.0000            NaN      0.0000
+FogChain (ours)                 0.0413         0.5495      0.8546
+        FreqFed                 0.2833         0.2622      0.5829
+         Median                 0.0000            NaN      0.0000
+      NormBound                 0.0000            NaN      0.0000
+
+--- Ranking — CICIoT2023 (Friedman p=6.68e-09, CD=2.47) ---
+        Defense  Avg_rank  Mean_F1_under_attack  Worst_case_F1  Blocks  SecAgg_compatible
+FogChain (ours)    2.0000                0.8384         0.7844      18               True
+         Median    2.9444                0.8291         0.8061      18              False
+      NormBound    3.1667                0.8303         0.7973      18               True
+          FLAME    4.8889                0.8097         0.6948      18              False
+            DnC    5.2222                0.7977         0.6966      18              False
+        FLTrust    5.8333                0.7975         0.7578      18              False
+         FedAvg    5.9444                0.5735         0.0500      18               True
+        FreqFed    6.0000                0.7901         0.6428      18              False
+
+--- Paired tests FogChain vs others — CICIoT2023 ---
+Compared_to  n_pairs  mean_diff  wins  t_test_p  wilcoxon_p  t_test_p_holm  wilcoxon_p_holm
+        DnC       18     0.0408    16    0.0037      0.0010         0.0148           0.0042
+      FLAME       18     0.0287    17    0.0004      0.0001         0.0024           0.0010
+    FLTrust       18     0.0409    16    0.0002      0.0003         0.0012           0.0016
+     FedAvg       18     0.2649    16    0.0057      0.0010         0.0171           0.0042
+    FreqFed       18     0.0483    17    0.0013      0.0003         0.0065           0.0015
+     Median       18     0.0093    13    0.0839      0.0898         0.1678           0.1795
+  NormBound       18     0.0082    13    0.1221      0.1187         0.1678           0.1795
+
+--- FogChain detection & attribution per attack — CICIoT2023 ---
+      Attack  F1_macro  Honest_rejection_rate  Det_precision  Det_recall  Attr_precision  Attr_recall  Attr_F1  False_accusations
+adaptive_mad    0.8027                 0.0573         0.0000      0.0000             NaN       0.0000   0.0000             0.0000
+        alie    0.8499                 0.0392         0.6337      1.0000          1.0000       0.9658   0.9824             0.0000
+    backdoor    0.8400                 0.0439         0.6124      1.0000          1.0000       0.9658   0.9824             0.0000
+  label_flip    0.8439                 0.0415         0.6218      1.0000          0.9825       0.9658   0.9739             0.3333
+        none    0.8345                 0.0422         0.0000         NaN             NaN          NaN      NaN             0.0000
+   nullspace    0.8419                 0.0297         0.6949      1.0000          1.0000       0.9658   0.9824             0.0000
+   sign_flip    0.8483                 0.0356         0.6569      1.0000          1.0000       0.9658   0.9824             0.0000
+  sketch_lie    0.8457                 0.0417         0.6268      0.9825          1.0000       0.9491   0.9734             0.0000
+
+--- C main matrix macro-F1 — TON_IoT ---
+      Attack  FedAvg  Median  FLTrust  FLAME    DnC  FreqFed  NormBound  FogChain (ours)
+adaptive_mad  0.9061  0.9076   0.8905 0.9000 0.9006   0.8953     0.9044           0.9089
+        alie  0.9080  0.9114   0.8979 0.8860 0.9092   0.9008     0.9122           0.9122
+    backdoor  0.9074  0.9094   0.8920 0.9023 0.9079   0.8936     0.9124           0.9127
+  label_flip  0.8966  0.9047   0.8935 0.9005 0.9049   0.8530     0.9087           0.9137
+        none  0.9103  0.9094   0.8953 0.8927 0.9112   0.8921     0.9143           0.9121
+   sign_flip  0.1890  0.9080   0.8998 0.9021 0.8814   0.7972     0.9078           0.9098
+  sketch_lie  0.1890  0.9080   0.8998 0.9021 0.8814   0.7972     0.9078           0.9106
+
+--- Backdoor ASR — TON_IoT ---
+        Defense  Backdoor_ASR
+         FedAvg        0.9750
+         Median        0.9446
+        FLTrust        0.4762
+          FLAME        0.9711
+            DnC        0.3446
+        FreqFed        0.9676
+      NormBound        0.9606
+FogChain (ours)        0.0255
+
+--- Detection / honest rejection (mean over attacks) — TON_IoT ---
+        Defense  Honest_rejection_rate  Det_precision  Det_recall
+            DnC                 0.1579         0.4093      0.6215
+          FLAME                 0.3270         0.1827      0.4311
+        FLTrust                 0.2554         0.3017      0.6810
+         FedAvg                 0.0000            NaN      0.0000
+FogChain (ours)                 0.0260         0.5903      0.8271
+        FreqFed                 0.3064         0.2402      0.5592
+         Median                 0.0000            NaN      0.0000
+      NormBound                 0.0000            NaN      0.0000
+
+--- Ranking — TON_IoT (Friedman p=1.21e-10, CD=2.47) ---
+        Defense  Avg_rank  Mean_F1_under_attack  Worst_case_F1  Blocks  SecAgg_compatible
+FogChain (ours)    2.0556                0.9113         0.8968      18               True
+         Median    2.7778                0.9082         0.9027      18              False
+      NormBound    2.9444                0.9089         0.8964      18               True
+            DnC    4.8333                0.8976         0.8668      18              False
+          FLAME    5.2222                0.8988         0.8481      18              False
+         FedAvg    5.4444                0.6660         0.0290      18               True
+        FLTrust    5.9444                0.8956         0.8811      18              False
+        FreqFed    6.7778                0.8562         0.6189      18              False
+
+--- Paired tests FogChain vs others — TON_IoT ---
+Compared_to  n_pairs  mean_diff  wins  t_test_p  wilcoxon_p  t_test_p_holm  wilcoxon_p_holm
+        DnC       18     0.0138    17    0.0008      0.0000         0.0041           0.0001
+      FLAME       18     0.0125    18    0.0004      0.0000         0.0022           0.0001
+    FLTrust       18     0.0158    17    0.0000      0.0000         0.0003           0.0001
+     FedAvg       18     0.2453    15    0.0115      0.0002         0.0461           0.0006
+    FreqFed       18     0.0551    18    0.0206      0.0000         0.0619           0.0001
+     Median       18     0.0031    11    0.0472      0.0539         0.0944           0.1077
+  NormBound       18     0.0024    11    0.1285      0.1964         0.1285           0.1964
+
+--- FogChain detection & attribution per attack — TON_IoT ---
+      Attack  F1_macro  Honest_rejection_rate  Det_precision  Det_recall  Attr_precision  Attr_recall  Attr_F1  False_accusations
+adaptive_mad    0.9089                 0.0170         0.0000      0.0000             NaN       0.0000   0.0000                0.0
+        alie    0.9122                 0.0285         0.7034      1.0000             1.0       0.9658   0.9824                0.0
+    backdoor    0.9127                 0.0273         0.7039      0.9804             1.0       0.9307   0.9629                0.0
+  label_flip    0.9137                 0.0285         0.7048      1.0000             1.0       0.9658   0.9824                0.0
+        none    0.9121                 0.0256         0.0000         NaN             NaN          NaN      NaN                0.0
+   sign_flip    0.9098                 0.0249         0.7338      1.0000             1.0       0.9658   0.9824                0.0
+  sketch_lie    0.9106                 0.0297         0.6961      0.9825             1.0       0.9491   0.9734                0.0
+
+##### FogChain-IDS v4.2 | PROFILE=medium | CHECKPOINT C2_rest #####
+Part C ablation / sweep / scale / non-IID finished.
+
+--- Ablation macro-F1 ---
+    Attack  FogChain (ours)  FogChain fixed-P  FogChain w/o CUSUM  FogChain w/o consistency  FogChain w/o norm bound  FogChain w/o root trust
+  backdoor           0.8400            0.8395              0.8269                    0.8400                   0.8423                   0.8357
+ nullspace           0.8419            0.7824              0.8296                    0.8419                   0.8415                   0.8437
+ sign_flip           0.8483            0.8441              0.8340                    0.8483                   0.8442                   0.8437
+sketch_lie           0.8457            0.8430              0.8222                    0.0323                   0.8457                   0.8444
+
+--- Ablation honest rejection / attribution F1 ---
+                 Defense  Honest_rejection_rate  Attr_F1  False_accusations
+         FogChain (ours)                 0.0377   0.9802             0.0000
+        FogChain fixed-P                 0.0312   0.9260             0.0000
+      FogChain w/o CUSUM                 0.0391   0.9715             0.0000
+FogChain w/o consistency                 0.0449   0.7368             0.1667
+ FogChain w/o norm bound                 0.0337   0.8181             0.0000
+ FogChain w/o root trust                 0.0196   0.9803             0.0000
+
+--- Ablation backdoor ASR ---
+                 Defense  Backdoor_ASR
+         FogChain (ours)        0.0221
+        FogChain fixed-P        0.0273
+      FogChain w/o CUSUM        0.0229
+FogChain w/o consistency        0.0221
+ FogChain w/o norm bound        0.0263
+ FogChain w/o root trust        0.0237
+
+--- Fraction sweep macro-F1 ---
+      Attack  Malicious_fraction  FLAME  FedAvg  FogChain (ours)
+adaptive_mad                 0.1 0.6822  0.8104           0.8020
+adaptive_mad                 0.2 0.7596  0.8195           0.8027
+adaptive_mad                 0.3 0.7743  0.7779           0.8103
+  label_flip                 0.1 0.7143  0.6893           0.8360
+  label_flip                 0.2 0.7994  0.7614           0.8439
+  label_flip                 0.3 0.6683  0.7768           0.8461
+
+--- Attribution vs scale ---
+      Attack  Clients  n_seeds         Attr_F1  Attr_precision     Attr_recall False_accusations        F1_macro Honest_rejection_rate   cost_ledger_s
+  label_flip      100        3 0.9739 ± 0.0263 0.9825 ± 0.0304 0.9658 ± 0.0297   0.3333 ± 0.5774 0.8439 ± 0.0047       0.0415 ± 0.0082 0.0533 ± 0.0044
+   sign_flip      100        3 0.9824 ± 0.0152 1.0000 ± 0.0000 0.9658 ± 0.0297   0.0000 ± 0.0000 0.8483 ± 0.0041       0.0356 ± 0.0063 0.0531 ± 0.0056
+        alie      100        3 0.9824 ± 0.0152 1.0000 ± 0.0000 0.9658 ± 0.0297   0.0000 ± 0.0000 0.8499 ± 0.0013       0.0392 ± 0.0037 0.0531 ± 0.0039
+    backdoor      100        3 0.9824 ± 0.0152 1.0000 ± 0.0000 0.9658 ± 0.0297   0.0000 ± 0.0000 0.8400 ± 0.0055       0.0439 ± 0.0144 0.0517 ± 0.0059
+adaptive_mad      100        3 0.0000 ± 0.0000             n/a 0.0000 ± 0.0000   0.0000 ± 0.0000 0.8027 ± 0.0211       0.0573 ± 0.0175 0.0535 ± 0.0041
+  sketch_lie      100        3 0.9734 ± 0.0263 1.0000 ± 0.0000 0.9491 ± 0.0500   0.0000 ± 0.0000 0.8457 ± 0.0029       0.0417 ± 0.0022 0.0526 ± 0.0048
+   nullspace      100        3 0.9824 ± 0.0152 1.0000 ± 0.0000 0.9658 ± 0.0297   0.0000 ± 0.0000 0.8419 ± 0.0103       0.0297 ± 0.0020 0.0535 ± 0.0064
+  label_flip      400        1 0.9673 ± 0.0000 1.0000 ± 0.0000 0.9367 ± 0.0000   0.0000 ± 0.0000 0.8148 ± 0.0000       0.0098 ± 0.0000 0.1713 ± 0.0000
+
+--- Non-IID severity (α) ---
+ Alpha     Attack  F1_macro|FLTrust  F1_macro|FogChain (ours)  Honest_rejection_rate|FLTrust  Honest_rejection_rate|FogChain (ours)
+   0.1 label_flip            0.7758                    0.7334                         0.2231                                 0.0957
+   0.1       none            0.7811                    0.7400                         0.2167                                 0.1033
+   0.5 label_flip            0.8106                    0.8428                         0.2686                                 0.0356
+   0.5       none            0.8186                    0.8345                         0.2644                                 0.0422
+
+##### FogChain-IDS v4.2 | PROFILE=medium | CHECKPOINT D #####
+
+--- Recovery (mean over seeds) ---
+   Dataset  Clients     Attack                         Strategy  n_seeds        Accuracy        F1_macro Attacks_missed_as_Benign    Backdoor_ASR     Client_updates         Minutes         Attr_F1 False_accusations              r0         CP_error
+CICIoT2023      100   backdoor                      No recovery        3 0.8792 ± 0.0054 0.8395 ± 0.0120          0.0428 ± 0.0116 0.8531 ± 0.1951    0.0000 ± 0.0000 0.0000 ± 0.0000 0.7671 ± 0.1279   0.0000 ± 0.0000 6.6667 ± 1.5275 -2.3333 ± 1.5275
+CICIoT2023      100   backdoor           Revert to r̂0 (ledger)        3 0.8689 ± 0.0076 0.8282 ± 0.0080          0.0365 ± 0.0188 0.0265 ± 0.0095    0.0000 ± 0.0000 0.0000 ± 0.0000 0.7671 ± 0.1279   0.0000 ± 0.0000 6.6667 ± 1.5275 -2.3333 ± 1.5275
+CICIoT2023      100   backdoor     Heal (fine-tune w/o accused)        3 0.8679 ± 0.0071 0.8325 ± 0.0079          0.0179 ± 0.0041 0.6159 ± 0.4814  100.0000 ± 0.0000 0.7340 ± 0.0161 0.7671 ± 0.1279   0.0000 ± 0.0000 6.6667 ± 1.5275 -2.3333 ± 1.5275
+CICIoT2023      100   backdoor              FedRecover (S&P'23)        3 0.8153 ± 0.0069 0.7485 ± 0.0052          0.0645 ± 0.0307 0.0638 ± 0.0220   88.6667 ± 3.5119 0.6751 ± 0.0377 0.7671 ± 0.1279   0.0000 ± 0.0000 6.6667 ± 1.5275 -2.3333 ± 1.5275
+CICIoT2023      100   backdoor             Retrain from scratch        3 0.8691 ± 0.0142 0.8318 ± 0.0182          0.0281 ± 0.0262 0.0429 ± 0.0193 1100.0000 ± 0.0000 8.2299 ± 0.1086 0.7671 ± 0.1279   0.0000 ± 0.0000 6.6667 ± 1.5275 -2.3333 ± 1.5275
+CICIoT2023      100   backdoor         Rollback + replay (ours)        3 0.8714 ± 0.0055 0.8266 ± 0.0134          0.0396 ± 0.0133 0.1964 ± 0.2485 197.6667 ± 20.2320 1.4281 ± 0.1595 0.7671 ± 0.1279   0.0000 ± 0.0000 6.6667 ± 1.5275 -2.3333 ± 1.5275
+CICIoT2023      100   backdoor Rollback + replay + audit (ours)        3 0.8670 ± 0.0051 0.8237 ± 0.0112          0.0424 ± 0.0239 0.0353 ± 0.0179 197.6667 ± 20.2320 1.6580 ± 0.1671 0.7671 ± 0.1279   0.0000 ± 0.0000 6.6667 ± 1.5275 -2.3333 ± 1.5275
+CICIoT2023      100   backdoor  Oracle (clean pre-attack model)        3 0.8704 ± 0.0027 0.8248 ± 0.0070          0.0451 ± 0.0128 0.0370 ± 0.0115  238.0000 ± 6.2450 1.7715 ± 0.0345 0.7671 ± 0.1279   0.0000 ± 0.0000 6.6667 ± 1.5275 -2.3333 ± 1.5275
+CICIoT2023      100 label_flip                      No recovery        3 0.8477 ± 0.0235 0.7836 ± 0.0495          0.0723 ± 0.0370             n/a    0.0000 ± 0.0000 0.0000 ± 0.0000 0.8962 ± 0.0677   0.0000 ± 0.0000 7.0000 ± 1.0000 -2.0000 ± 1.0000
+CICIoT2023      100 label_flip           Revert to r̂0 (ledger)        3 0.8671 ± 0.0057 0.8241 ± 0.0070          0.0386 ± 0.0196             n/a    0.0000 ± 0.0000 0.0000 ± 0.0000 0.8962 ± 0.0677   0.0000 ± 0.0000 7.0000 ± 1.0000 -2.0000 ± 1.0000
+CICIoT2023      100 label_flip     Heal (fine-tune w/o accused)        3 0.8466 ± 0.0074 0.7941 ± 0.0309          0.0336 ± 0.0393             n/a  100.0000 ± 0.0000 0.7432 ± 0.0139 0.8962 ± 0.0677   0.0000 ± 0.0000 7.0000 ± 1.0000 -2.0000 ± 1.0000
+CICIoT2023      100 label_flip              FedRecover (S&P'23)        3 0.7697 ± 0.0318 0.6613 ± 0.0427          0.0927 ± 0.0441             n/a   83.6667 ± 3.0551 0.6427 ± 0.0207 0.8962 ± 0.0677   0.0000 ± 0.0000 7.0000 ± 1.0000 -2.0000 ± 1.0000
+CICIoT2023      100 label_flip             Retrain from scratch        3 0.8542 ± 0.0500 0.8149 ± 0.0584          0.0857 ± 0.1096             n/a 1100.0000 ± 0.0000 8.3082 ± 0.2714 0.8962 ± 0.0677   0.0000 ± 0.0000 7.0000 ± 1.0000 -2.0000 ± 1.0000
+CICIoT2023      100 label_flip         Rollback + replay (ours)        3 0.8606 ± 0.0074 0.8080 ± 0.0150          0.0454 ± 0.0183             n/a  185.6667 ± 5.0332 1.3638 ± 0.0872 0.8962 ± 0.0677   0.0000 ± 0.0000 7.0000 ± 1.0000 -2.0000 ± 1.0000
+CICIoT2023      100 label_flip Rollback + replay + audit (ours)        3 0.8720 ± 0.0022 0.8329 ± 0.0111          0.0302 ± 0.0081             n/a  185.6667 ± 5.0332 1.6024 ± 0.0672 0.8962 ± 0.0677   0.0000 ± 0.0000 7.0000 ± 1.0000 -2.0000 ± 1.0000
+CICIoT2023      100 label_flip  Oracle (clean pre-attack model)        3 0.8704 ± 0.0027 0.8248 ± 0.0070          0.0451 ± 0.0128             n/a  238.0000 ± 6.2450 1.7366 ± 0.0364 0.8962 ± 0.0677   0.0000 ± 0.0000 7.0000 ± 1.0000 -2.0000 ± 1.0000
+   TON_IoT      100   backdoor                      No recovery        3 0.9513 ± 0.0026 0.9107 ± 0.0057          0.0078 ± 0.0033 0.9840 ± 0.0222    0.0000 ± 0.0000 0.0000 ± 0.0000 0.4805 ± 0.0329   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+   TON_IoT      100   backdoor           Revert to r̂0 (ledger)        3 0.9508 ± 0.0046 0.9106 ± 0.0043          0.0075 ± 0.0045 0.0221 ± 0.0172    0.0000 ± 0.0000 0.0000 ± 0.0000 0.4805 ± 0.0329   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+   TON_IoT      100   backdoor     Heal (fine-tune w/o accused)        3 0.9518 ± 0.0036 0.9131 ± 0.0041          0.0075 ± 0.0046 0.9966 ± 0.0048  100.0000 ± 0.0000 0.4295 ± 0.0106 0.4805 ± 0.0329   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+   TON_IoT      100   backdoor              FedRecover (S&P'23)        3 0.8393 ± 0.0297 0.7468 ± 0.0453          0.0400 ± 0.0058 0.1379 ± 0.1524   94.3333 ± 1.5275 0.4055 ± 0.0046 0.4805 ± 0.0329   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+   TON_IoT      100   backdoor             Retrain from scratch        3 0.9575 ± 0.0023 0.9174 ± 0.0029          0.0078 ± 0.0013 0.7438 ± 0.0503 1100.0000 ± 0.0000 4.7195 ± 0.1824 0.4805 ± 0.0329   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+   TON_IoT      100   backdoor         Rollback + replay (ours)        3 0.9500 ± 0.0018 0.9098 ± 0.0043          0.0054 ± 0.0017 0.8063 ± 0.0951  206.6667 ± 1.5275 0.8730 ± 0.0131 0.4805 ± 0.0329   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+   TON_IoT      100   backdoor Rollback + replay + audit (ours)        3 0.9485 ± 0.0049 0.9075 ± 0.0047          0.0061 ± 0.0026 0.2356 ± 0.3674  206.6667 ± 1.5275 1.1252 ± 0.0312 0.4805 ± 0.0329   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+   TON_IoT      100   backdoor  Oracle (clean pre-attack model)        3 0.9467 ± 0.0029 0.9045 ± 0.0076          0.0045 ± 0.0007 0.0150 ± 0.0102  238.0000 ± 6.2450 1.0141 ± 0.0421 0.4805 ± 0.0329   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+   TON_IoT      100 label_flip                      No recovery        3 0.7881 ± 0.2488 0.7587 ± 0.2313          0.2315 ± 0.3657             n/a    0.0000 ± 0.0000 0.0000 ± 0.0000 0.9379 ± 0.0164   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+   TON_IoT      100 label_flip           Revert to r̂0 (ledger)        3 0.9508 ± 0.0046 0.9106 ± 0.0043          0.0075 ± 0.0045             n/a    0.0000 ± 0.0000 0.0000 ± 0.0000 0.9379 ± 0.0164   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+   TON_IoT      100 label_flip     Heal (fine-tune w/o accused)        3 0.9520 ± 0.0055 0.9118 ± 0.0061          0.0042 ± 0.0015             n/a  100.0000 ± 0.0000 0.4236 ± 0.0052 0.9379 ± 0.0164   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+   TON_IoT      100 label_flip              FedRecover (S&P'23)        3 0.8398 ± 0.0327 0.7007 ± 0.1158          0.0358 ± 0.0323             n/a   82.6667 ± 4.0415 0.3507 ± 0.0292 0.9379 ± 0.0164   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+   TON_IoT      100 label_flip             Retrain from scratch        3 0.9567 ± 0.0003 0.9155 ± 0.0030          0.0068 ± 0.0025             n/a 1100.0000 ± 0.0000 4.6742 ± 0.0889 0.9379 ± 0.0164   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+   TON_IoT      100 label_flip         Rollback + replay (ours)        3 0.9512 ± 0.0045 0.9121 ± 0.0057          0.0055 ± 0.0012             n/a  180.3333 ± 3.0551 0.7883 ± 0.0457 0.9379 ± 0.0164   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+   TON_IoT      100 label_flip Rollback + replay + audit (ours)        3 0.9492 ± 0.0031 0.9114 ± 0.0042          0.0051 ± 0.0016             n/a  180.3333 ± 3.0551 1.0133 ± 0.0040 0.9379 ± 0.0164   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+   TON_IoT      100 label_flip  Oracle (clean pre-attack model)        3 0.9467 ± 0.0029 0.9045 ± 0.0076          0.0045 ± 0.0007             n/a  238.0000 ± 6.2450 1.0076 ± 0.0339 0.9379 ± 0.0164   0.0000 ± 0.0000 7.3333 ± 0.5774 -1.6667 ± 0.5774
+
+##### FogChain-IDS v4.2 | PROFILE=medium | CHECKPOINT E #####
+
+--- Evasion ---
+   Dataset                 Model                 Attack  Param  n_seeds        Accuracy        F1_macro Attack_detection_rate
+CICIoT2023    Standard (central)                  Clean   0.00        3 0.9054 ± 0.0030 0.8748 ± 0.0024       0.9697 ± 0.0040
+CICIoT2023    Standard (central)               Linf-PGD   0.05        3 0.5155 ± 0.0227 0.4330 ± 0.0211       0.8952 ± 0.0051
+CICIoT2023    Standard (central)                 PS-PGD   0.20        3 0.5026 ± 0.0986 0.4598 ± 0.0838       0.9659 ± 0.0075
+CICIoT2023    Standard (central)             AutoAttack   0.05        3 0.3973 ± 0.0160 0.3250 ± 0.0126       0.8789 ± 0.0066
+CICIoT2023    Standard (central)          PS-PGD→Benign   0.20        3 0.7103 ± 0.0613 0.5967 ± 0.0487       0.9116 ± 0.0234
+CICIoT2023    Standard (central)              PS-PGD-CW   0.20        3 0.5200 ± 0.0858 0.4610 ± 0.0769       0.9482 ± 0.0096
+CICIoT2023          AT (central)                  Clean   0.00        3 0.8893 ± 0.0059 0.8574 ± 0.0044       0.9593 ± 0.0084
+CICIoT2023          AT (central)               Linf-PGD   0.05        3 0.6270 ± 0.0241 0.5350 ± 0.0240       0.8853 ± 0.0046
+CICIoT2023          AT (central)                 PS-PGD   0.20        3 0.7209 ± 0.0258 0.6770 ± 0.0250       0.9391 ± 0.0135
+CICIoT2023          AT (central)             AutoAttack   0.05        3 0.4903 ± 0.0254 0.4175 ± 0.0233       0.8684 ± 0.0088
+CICIoT2023          AT (central)          PS-PGD→Benign   0.20        3 0.8029 ± 0.0129 0.6777 ± 0.0135       0.9122 ± 0.0152
+CICIoT2023          AT (central)              PS-PGD-CW   0.20        3 0.7265 ± 0.0279 0.6776 ± 0.0292       0.9309 ± 0.0126
+CICIoT2023           FogChain FL                  Clean   0.00        3 0.8732 ± 0.0127 0.8376 ± 0.0141       0.9632 ± 0.0075
+CICIoT2023           FogChain FL               Linf-PGD   0.05        3 0.5405 ± 0.0332 0.4485 ± 0.0236       0.8716 ± 0.0128
+CICIoT2023           FogChain FL                 PS-PGD   0.20        3 0.3911 ± 0.1254 0.3579 ± 0.1029       0.9492 ± 0.0138
+CICIoT2023           FogChain FL             AutoAttack   0.05        3 0.4578 ± 0.0471 0.3812 ± 0.0387       0.8364 ± 0.0124
+CICIoT2023           FogChain FL          PS-PGD→Benign   0.20        3 0.6254 ± 0.0866 0.5345 ± 0.0475       0.8903 ± 0.0324
+CICIoT2023           FogChain FL              PS-PGD-CW   0.20        3 0.4365 ± 0.1475 0.3972 ± 0.1188       0.9468 ± 0.0236
+CICIoT2023 FogChain FL-AT (ours)                  Clean   0.00        3 0.8199 ± 0.0328 0.7736 ± 0.0444       0.9278 ± 0.0272
+CICIoT2023 FogChain FL-AT (ours)               Linf-PGD   0.05        3 0.6270 ± 0.0404 0.5358 ± 0.0106       0.8549 ± 0.0449
+CICIoT2023 FogChain FL-AT (ours)                 PS-PGD   0.20        3 0.6223 ± 0.0647 0.5755 ± 0.0557       0.9005 ± 0.0427
+CICIoT2023 FogChain FL-AT (ours)             AutoAttack   0.05        3 0.5412 ± 0.0048 0.4659 ± 0.0186       0.8323 ± 0.0451
+CICIoT2023 FogChain FL-AT (ours)          PS-PGD→Benign   0.20        3 0.7104 ± 0.0842 0.5925 ± 0.0650       0.8671 ± 0.0505
+CICIoT2023 FogChain FL-AT (ours)              PS-PGD-CW   0.20        3 0.6337 ± 0.0770 0.5845 ± 0.0618       0.8855 ± 0.0389
+CICIoT2023              Ensemble                  Clean   0.00        3 0.9242 ± 0.0016 0.9035 ± 0.0023       0.9742 ± 0.0029
+CICIoT2023               XGBoost                  Clean   0.00        3 0.9237 ± 0.0011 0.9026 ± 0.0023       0.9737 ± 0.0019
+CICIoT2023               XGBoost Transfer PS (from FTT)   0.20        3 0.7073 ± 0.0242 0.6683 ± 0.0294       0.9586 ± 0.0092
+CICIoT2023              LightGBM                  Clean   0.00        3 0.9230 ± 0.0032 0.9017 ± 0.0034       0.9744 ± 0.0041
+CICIoT2023              LightGBM Transfer PS (from FTT)   0.20        3 0.7139 ± 0.0261 0.6705 ± 0.0306       0.9525 ± 0.0069
+CICIoT2023              Ensemble Transfer PS (from FTT)   0.20        3 0.7133 ± 0.0240 0.6719 ± 0.0292       0.9557 ± 0.0110
+CICIoT2023              Ensemble    Surrogate PS→Benign   0.20        3 0.7736 ± 0.0035 0.6659 ± 0.0077       0.9014 ± 0.0147
+CICIoT2023              Ensemble  Surrogate-adaptive PS   0.20        3 0.6799 ± 0.0208 0.6309 ± 0.0121       0.9414 ± 0.0116
+   TON_IoT    Standard (central)                  Clean   0.00        3 0.9681 ± 0.0020 0.9276 ± 0.0056       0.9975 ± 0.0007
+   TON_IoT    Standard (central)               Linf-PGD   0.05        3 0.4856 ± 0.0538 0.3844 ± 0.0332       0.8633 ± 0.0251
+   TON_IoT    Standard (central)                 PS-PGD   0.20        3 0.4891 ± 0.0375 0.3794 ± 0.0178       0.9384 ± 0.0276
+   TON_IoT    Standard (central)             AutoAttack   0.05        3 0.3437 ± 0.0423 0.2983 ± 0.0206       0.8410 ± 0.0027
+   TON_IoT    Standard (central)          PS-PGD→Benign   0.20        3 0.6363 ± 0.0270 0.5648 ± 0.0717       0.8285 ± 0.0220
+   TON_IoT    Standard (central)              PS-PGD-CW   0.20        3 0.6539 ± 0.0024 0.5483 ± 0.0411       0.9480 ± 0.0196
+   TON_IoT          AT (central)                  Clean   0.00        3 0.9629 ± 0.0017 0.9211 ± 0.0026       0.9971 ± 0.0003
+   TON_IoT          AT (central)               Linf-PGD   0.05        3 0.5503 ± 0.0604 0.4665 ± 0.0543       0.8725 ± 0.0355
+   TON_IoT          AT (central)                 PS-PGD   0.20        3 0.6796 ± 0.0556 0.5546 ± 0.0857       0.9686 ± 0.0067
+   TON_IoT          AT (central)             AutoAttack   0.05        3 0.4230 ± 0.0433 0.3344 ± 0.0313       0.8344 ± 0.0552
+   TON_IoT          AT (central)          PS-PGD→Benign   0.20        3 0.7802 ± 0.0059 0.7096 ± 0.0078       0.9528 ± 0.0206
+   TON_IoT          AT (central)              PS-PGD-CW   0.20        3 0.8529 ± 0.0304 0.7786 ± 0.0404       0.9871 ± 0.0012
+   TON_IoT           FogChain FL                  Clean   0.00        3 0.9539 ± 0.0019 0.9068 ± 0.0098       0.9890 ± 0.0040
+   TON_IoT           FogChain FL               Linf-PGD   0.05        3 0.5745 ± 0.0051 0.4487 ± 0.0059       0.8959 ± 0.0431
+   TON_IoT           FogChain FL                 PS-PGD   0.20        3 0.4122 ± 0.0268 0.3293 ± 0.0594       0.9315 ± 0.0108
+   TON_IoT           FogChain FL             AutoAttack   0.05        3 0.4552 ± 0.0462 0.3644 ± 0.0358       0.8703 ± 0.0407
+   TON_IoT           FogChain FL          PS-PGD→Benign   0.20        3 0.7141 ± 0.0728 0.5753 ± 0.0500       0.9369 ± 0.0332
+   TON_IoT           FogChain FL              PS-PGD-CW   0.20        3 0.6214 ± 0.0429 0.5083 ± 0.0216       0.9547 ± 0.0250
+   TON_IoT FogChain FL-AT (ours)                  Clean   0.00        3 0.9321 ± 0.0034 0.8822 ± 0.0126       0.9879 ± 0.0061
+   TON_IoT FogChain FL-AT (ours)               Linf-PGD   0.05        3 0.6147 ± 0.0253 0.4879 ± 0.0526       0.9206 ± 0.0160
+   TON_IoT FogChain FL-AT (ours)                 PS-PGD   0.20        3 0.6252 ± 0.0678 0.5263 ± 0.0704       0.9786 ± 0.0102
+   TON_IoT FogChain FL-AT (ours)             AutoAttack   0.05        3 0.5637 ± 0.0177 0.4254 ± 0.0222       0.9107 ± 0.0177
+   TON_IoT FogChain FL-AT (ours)          PS-PGD→Benign   0.20        3 0.7735 ± 0.0289 0.6593 ± 0.0715       0.9727 ± 0.0044
+   TON_IoT FogChain FL-AT (ours)              PS-PGD-CW   0.20        3 0.7083 ± 0.0341 0.6549 ± 0.0475       0.9813 ± 0.0091
+   TON_IoT              Ensemble                  Clean   0.00        3 0.9801 ± 0.0011 0.9518 ± 0.0047       0.9991 ± 0.0002
+   TON_IoT               XGBoost                  Clean   0.00        3 0.9803 ± 0.0010 0.9493 ± 0.0053       0.9990 ± 0.0002
+   TON_IoT               XGBoost Transfer PS (from FTT)   0.20        3 0.6393 ± 0.0291 0.5572 ± 0.0421       0.9467 ± 0.0063
+   TON_IoT              LightGBM                  Clean   0.00        3 0.9804 ± 0.0013 0.9508 ± 0.0029       0.9987 ± 0.0003
+   TON_IoT              LightGBM Transfer PS (from FTT)   0.20        3 0.6483 ± 0.0329 0.5691 ± 0.0442       0.9583 ± 0.0022
+   TON_IoT              Ensemble Transfer PS (from FTT)   0.20        3 0.6403 ± 0.0366 0.5601 ± 0.0545       0.9637 ± 0.0073
+   TON_IoT              Ensemble    Surrogate PS→Benign   0.20        3 0.7037 ± 0.0647 0.5384 ± 0.0124       0.9674 ± 0.0065
+   TON_IoT              Ensemble  Surrogate-adaptive PS   0.20        3 0.6911 ± 0.0342 0.6212 ± 0.0702       0.9751 ± 0.0081
+ UNSW-NB15    Standard (central)                  Clean   0.00        3 0.6827 ± 0.0018 0.4856 ± 0.0089       0.9769 ± 0.0033
+ UNSW-NB15    Standard (central)               Linf-PGD   0.05        3 0.4612 ± 0.0142 0.1597 ± 0.0327       0.8801 ± 0.0314
+ UNSW-NB15    Standard (central)                 PS-PGD   0.20        3 0.5327 ± 0.0363 0.2457 ± 0.0310       0.9592 ± 0.0029
+ UNSW-NB15    Standard (central)             AutoAttack   0.05        3 0.6703 ± 0.0337 0.1572 ± 0.0134       0.8527 ± 0.0441
+ UNSW-NB15    Standard (central)          PS-PGD→Benign   0.20        3 0.6402 ± 0.0485 0.3444 ± 0.0517       0.9450 ± 0.0082
+ UNSW-NB15    Standard (central)              PS-PGD-CW   0.20        3 0.5667 ± 0.0062 0.2770 ± 0.0020       0.9637 ± 0.0042
+ UNSW-NB15          AT (central)                  Clean   0.00        3 0.6624 ± 0.0130 0.4751 ± 0.0056       0.9843 ± 0.0017
+ UNSW-NB15          AT (central)               Linf-PGD   0.05        3 0.4790 ± 0.0038 0.1925 ± 0.0281       0.9211 ± 0.0121
+ UNSW-NB15          AT (central)                 PS-PGD   0.20        3 0.5493 ± 0.0273 0.2557 ± 0.0206       0.9743 ± 0.0095
+ UNSW-NB15          AT (central)             AutoAttack   0.05        3 0.6970 ± 0.0095 0.2047 ± 0.0483       0.9049 ± 0.0085
+ UNSW-NB15          AT (central)          PS-PGD→Benign   0.20        3 0.6808 ± 0.0306 0.3785 ± 0.0347       0.9705 ± 0.0090
+ UNSW-NB15          AT (central)              PS-PGD-CW   0.20        3 0.5915 ± 0.0057 0.3235 ± 0.0248       0.9777 ± 0.0059
+ UNSW-NB15           FogChain FL                  Clean   0.00        3 0.7028 ± 0.0394 0.4555 ± 0.0299       0.9229 ± 0.0521
+ UNSW-NB15           FogChain FL               Linf-PGD   0.05        3 0.4651 ± 0.0072 0.1947 ± 0.0411       0.7386 ± 0.0757
+ UNSW-NB15           FogChain FL                 PS-PGD   0.20        3 0.5679 ± 0.0276 0.2201 ± 0.0081       0.8904 ± 0.0568
+ UNSW-NB15           FogChain FL             AutoAttack   0.05        3 0.6640 ± 0.0115 0.2155 ± 0.0439       0.7314 ± 0.0907
+ UNSW-NB15           FogChain FL          PS-PGD→Benign   0.20        3 0.5395 ± 0.0459 0.2879 ± 0.0323       0.8414 ± 0.0642
+ UNSW-NB15           FogChain FL              PS-PGD-CW   0.20        3 0.5873 ± 0.0142 0.2523 ± 0.0346       0.8856 ± 0.0513
+ UNSW-NB15 FogChain FL-AT (ours)                  Clean   0.00        3 0.6658 ± 0.0361 0.4031 ± 0.0260       0.9629 ± 0.0286
+ UNSW-NB15 FogChain FL-AT (ours)               Linf-PGD   0.05        3 0.4794 ± 0.0115 0.2178 ± 0.0256       0.8161 ± 0.0411
+ UNSW-NB15 FogChain FL-AT (ours)                 PS-PGD   0.20        3 0.5877 ± 0.0203 0.2606 ± 0.0470       0.9590 ± 0.0273
+ UNSW-NB15 FogChain FL-AT (ours)             AutoAttack   0.05        3 0.6983 ± 0.0356 0.2613 ± 0.0245       0.8409 ± 0.0480
+ UNSW-NB15 FogChain FL-AT (ours)          PS-PGD→Benign   0.20        3 0.6179 ± 0.0517 0.2572 ± 0.0420       0.9374 ± 0.0551
+ UNSW-NB15 FogChain FL-AT (ours)              PS-PGD-CW   0.20        3 0.5907 ± 0.0441 0.3126 ± 0.0512       0.9566 ± 0.0283
+ UNSW-NB15              Ensemble                  Clean   0.00        3 0.7499 ± 0.0107 0.5902 ± 0.0292       0.9416 ± 0.0235
+ UNSW-NB15               XGBoost                  Clean   0.00        3 0.7441 ± 0.0025 0.5710 ± 0.0300       0.9524 ± 0.0028
+ UNSW-NB15               XGBoost Transfer PS (from FTT)   0.20        3 0.6680 ± 0.0139 0.3462 ± 0.0663       0.9093 ± 0.0188
+ UNSW-NB15              LightGBM                  Clean   0.00        3 0.7524 ± 0.0046 0.5960 ± 0.0183       0.9478 ± 0.0048
+ UNSW-NB15              LightGBM Transfer PS (from FTT)   0.20        3 0.6861 ± 0.0042 0.3699 ± 0.0503       0.9078 ± 0.0150
+ UNSW-NB15              Ensemble Transfer PS (from FTT)   0.20        3 0.6753 ± 0.0137 0.3490 ± 0.0551       0.8938 ± 0.0495
+ UNSW-NB15              Ensemble    Surrogate PS→Benign   0.20        3 0.6334 ± 0.0255 0.3262 ± 0.0230       0.8872 ± 0.0390
+ UNSW-NB15              Ensemble  Surrogate-adaptive PS   0.20        3 0.6672 ± 0.0035 0.3196 ± 0.0310       0.8862 ± 0.0256
+
+##### FogChain-IDS v4.2 | PROFILE=medium | CHECKPOINT F12 #####
+
+--- F1 client-level DP ---
+   Dataset  Clients  Clients_per_round  Rounds  Sigma  n_seeds          Epsilon        Accuracy        F1_macro             MCC
+CICIoT2023     1000                100     100    0.0        1     inf ± 0.0000 0.7689 ± 0.0000 0.7011 ± 0.0000 0.7280 ± 0.0000
+CICIoT2023     1000                100     100    0.8        1 13.8280 ± 0.0000 0.7391 ± 0.0000 0.6634 ± 0.0000 0.6939 ± 0.0000
+CICIoT2023     1000                100     100    1.2        1  5.6652 ± 0.0000 0.7032 ± 0.0000 0.6031 ± 0.0000 0.6514 ± 0.0000
+
+--- F2 sketch noise vs audit ---
+      Attack  Sketch_noise  n_seeds   Sketch_local_eps        F1_macro      Det_recall   Det_precision Honest_rejection_rate         Attr_F1 False_accusations
+  label_flip          0.00        1       inf ± 0.0000 0.8474 ± 0.0000 1.0000 ± 0.0000 0.6786 ± 0.0000       0.0320 ± 0.0000 0.9744 ± 0.0000   0.0000 ± 0.0000
+  label_flip          0.05        1 1210.1266 ± 0.0000 0.8427 ± 0.0000 1.0000 ± 0.0000 0.7308 ± 0.0000       0.0249 ± 0.0000 0.9744 ± 0.0000   0.0000 ± 0.0000
+  label_flip          0.10        1  310.1266 ± 0.0000 0.8439 ± 0.0000 1.0000 ± 0.0000 0.9048 ± 0.0000       0.0071 ± 0.0000 0.9744 ± 0.0000   0.0000 ± 0.0000
+  label_flip          0.25        1   58.1266 ± 0.0000 0.7636 ± 0.0000 0.1837 ± 0.0000 0.8182 ± 0.0000       0.0080 ± 0.0000 0.0952 ± 0.0000   0.0000 ± 0.0000
+adaptive_mad          0.00        1       inf ± 0.0000 0.8258 ± 0.0000 0.0000 ± 0.0000 0.0000 ± 0.0000       0.0398 ± 0.0000 0.0000 ± 0.0000   0.0000 ± 0.0000
+adaptive_mad          0.05        1 1210.1266 ± 0.0000 0.8303 ± 0.0000 0.0000 ± 0.0000 0.0000 ± 0.0000       0.0199 ± 0.0000 0.0000 ± 0.0000   0.0000 ± 0.0000
+adaptive_mad          0.10        1  310.1266 ± 0.0000 0.8158 ± 0.0000 0.0000 ± 0.0000 0.0000 ± 0.0000       0.0120 ± 0.0000 0.0000 ± 0.0000   0.0000 ± 0.0000
+adaptive_mad          0.25        1   58.1266 ± 0.0000 0.8354 ± 0.0000 0.0000 ± 0.0000 0.0000 ± 0.0000       0.0199 ± 0.0000 0.0000 ± 0.0000   0.0000 ± 0.0000
+
+##### FogChain-IDS v4.2 | PROFILE=medium | CHECKPOINT F34 #####
+
+--- F3 LiRA membership inference ---
+   Dataset  Sigma  Shadows  Rounds  LiRA_AUC  LiRA_TPR_at_1pct_FPR  LiRA_TPR_at_0p1pct_FPR  Loss_attack_AUC  Targets  Valid_models
+CICIoT2023    0.0        4      20    0.4957                0.0079                  0.0002           0.5049        5             5
+
+--- F4 gradient inversion ---
+ Batch  SecAgg_clients  Sigma  n_seeds       Recon_MSE Random_guess_MSE Feature_hit_rate_0p05  Label_accuracy
+     1               1    0.0        2 0.1458 ± 0.0419  0.2498 ± 0.0837       0.2500 ± 0.0321 0.5000 ± 0.7071
+     1               1    1.0        2 0.3282 ± 0.0997  0.2300 ± 0.0008       0.1250 ± 0.0161 0.0000 ± 0.0000
+     1               5    0.0        2 0.1861 ± 0.0251  0.2773 ± 0.0229       0.4545 ± 0.1286 0.0000 ± 0.0000
+     1               5    1.0        2 0.3113 ± 0.0789  0.2374 ± 0.0195       0.1023 ± 0.0161 0.0000 ± 0.0000
+     8               1    0.0        2 0.2094 ± 0.0085  0.2679 ± 0.0531       0.2557 ± 0.0723 0.3125 ± 0.0884
+     8               1    1.0        2 0.2589 ± 0.0302  0.2624 ± 0.0404       0.1307 ± 0.0000 0.0625 ± 0.0884
+     8               5    0.0        2 0.1915 ± 0.0083  0.2680 ± 0.0224       0.2756 ± 0.0241 0.2500 ± 0.3536
+     8               5    1.0        2 0.2752 ± 0.0260  0.2759 ± 0.0072       0.1435 ± 0.0301 0.0625 ± 0.0884
+
+##### FogChain-IDS v4.2 | PROFILE=medium | CHECKPOINT G #####
+
+--- Zero-day ---
+   Dataset Unseen_family       Score  n_seeds           AUROC Unknown_detection_rate Missed_as_Benign False_unknown_on_known
+CICIoT2023     Web-Based         MSP        3 0.8311 ± 0.0175        0.2228 ± 0.0239  0.0896 ± 0.0235        0.0499 ± 0.0012
+CICIoT2023     Web-Based      Energy        3 0.7741 ± 0.0629        0.2022 ± 0.0441  0.0882 ± 0.0200        0.0507 ± 0.0013
+CICIoT2023     Web-Based Mahalanobis        3 0.8462 ± 0.0111        0.2129 ± 0.0714  0.0546 ± 0.0502        0.0500 ± 0.0007
+CICIoT2023     Web-Based         kNN        3 0.8555 ± 0.0123        0.2509 ± 0.0600  0.0400 ± 0.0225        0.0492 ± 0.0007
+CICIoT2023      Spoofing         MSP        3 0.7099 ± 0.0314        0.0820 ± 0.0124  0.2439 ± 0.0209        0.0491 ± 0.0016
+CICIoT2023      Spoofing      Energy        3 0.7230 ± 0.0138        0.0839 ± 0.0161  0.2433 ± 0.0225        0.0500 ± 0.0013
+CICIoT2023      Spoofing Mahalanobis        3 0.9128 ± 0.0119        0.5705 ± 0.0871  0.1809 ± 0.0160        0.0506 ± 0.0013
+CICIoT2023      Spoofing         kNN        3 0.9234 ± 0.0080        0.6367 ± 0.0538  0.1454 ± 0.0162        0.0511 ± 0.0016
+
+##### FogChain-IDS v4.2 | PROFILE=medium | CHECKPOINT H #####
+
+--- H1 communication ---
+ Clients  Fogs  Clients_per_round  Params  Client_upload_kB  Fog_ingress_MB  Cloud_ingress_FogChain_MB  Cloud_ingress_flat_FL_MB  Ledger_kB_per_round
+      20     4                 10  106695           855.170           2.138                      3.414                     4.268                6.821
+     100     5                 10  106695           855.072           1.710                      4.268                     4.268                6.898
+     400    10                 40  106695           855.464           3.422                      8.536                    17.071               24.402
+    1000    20                100  106695           855.660           4.278                     17.071                    42.678                  NaN
+
+--- H2 PBFT ---
+ Fogs  f         Scenario  Committed  Messages  Crypto_ms  Latency_ms_20ms_links
+    4  1           honest        1.0      27.0       5.02                  61.26
+    4  1    f=1 Byzantine        1.0      24.0       2.97                  60.74
+    4  1  f+1=2 Byzantine        0.0      15.0       0.96                  60.24
+    7  2           honest        1.0      90.0      13.88                  61.98
+    7  2    f=2 Byzantine        1.0      78.0       7.21                  61.03
+    7  2  f+1=3 Byzantine        0.0      48.0       2.64                  60.38
+   10  3           honest        1.0     189.0      29.17                  62.92
+   10  3    f=3 Byzantine        1.0     162.0      14.27                  61.43
+   10  3  f+1=4 Byzantine        0.0      99.0       5.43                  60.54
+   16  5           honest        1.0     495.0      71.10                  64.44
+   16  5    f=5 Byzantine        1.0     420.0      34.13                  62.13
+   16  5  f+1=6 Byzantine        0.0     255.0      14.00                  60.88
+   22  7           honest        1.0     945.0     133.18                  66.05
+   22  7    f=7 Byzantine        1.0     798.0      63.96                  62.91
+   22  7  f+1=8 Byzantine        0.0     483.0      27.85                  61.27
+   31 10           honest        1.0    1890.0     268.50                  68.66
+   31 10   f=10 Byzantine        1.0    1590.0     166.74                  65.38
+   31 10 f+1=11 Byzantine        0.0     960.0     104.55                  63.37
+
+--- H3 SecAgg ---
+ Fog_size  Dropout  Survivors  Threshold  Aborted  Keygen_ms  Shares_ms  Mask_ms_per_client  Unmask_ms_fog
+        5      0.0       5.00        3.0     0.00       0.51       0.59                4.32           9.54
+        5      0.1       5.00        3.0     0.00       0.51       0.24                4.25           9.49
+        5      0.3       3.67        3.0     0.33       0.50       0.21                4.21          15.64
+       10      0.0      10.00        6.0     0.00       0.92       1.04                8.23          80.15
+       10      0.1       9.67        6.0     0.00       0.95       1.06                8.51          85.50
+       10      0.3       7.67        6.0     0.00       1.03       1.06                8.45          91.70
+       20      0.0      20.00       11.0     0.00       1.24       4.37               11.99         180.08
+       20      0.1      18.00       11.0     0.00       1.05       3.62               11.21         205.64
+       20      0.3      16.33       11.0     0.00       1.06       3.56               11.50         205.01
+       50      0.0      50.00       26.0     0.00       2.71      60.45               30.43        1273.65
+       50      0.1      44.67       26.0     0.00       3.18      75.95               31.26        1181.57
+       50      0.3      36.33       26.0     0.00       3.27      81.40               34.40        1581.20
+
+--- H4 ledger ---
+ Clients  Fogs  Updates_per_round  Hier_ms_per_round_per_fog  Flat_ms_per_round  Cloud_chain_kB_per_round  Flat_chain_kB_per_round  Fog_chain_kB_per_round
+      20     4                 10                      0.404              1.570                     0.580                    1.824                   0.677
+     100     5                 10                      0.334              1.594                     0.648                    1.829                   0.601
+     400    10                 40                      0.706              6.446                     0.988                    6.463                   0.911
+    1000    20                100                      0.770             14.668                     1.668                   15.733                   1.066
+
+--- H5 edge ---
+                Model      Precision  Params  Size_MB  Latency_ms_1thread  Throughput_flows_s_1thread  Accuracy  F1_macro
+       FTT-lite (new)           fp32  106695   0.4405              1.9844                   1711.0775    0.9037    0.8725
+       FTT-lite (new) int8 (dynamic)  106695   0.1535              2.1212                   2451.2779    0.9022    0.8703
+CNN-BiLSTM-Attn (ITC)           fp32 1055847   4.2445              3.6461                    655.0174    0.9125    0.8858
+CNN-BiLSTM-Attn (ITC) int8 (dynamic) 1055847   1.3960              6.2235                    773.6965    0.9108    0.8832
+
+--- H5 client crypto (ms) ---
+ SHA256_update_ms  Ed25519_sign_ms  Sketch_cpu_ms  SecAgg_mask_g10_ms
+            2.129             0.04        401.363               7.955
+
+##### FogChain-IDS v4.2 | PROFILE=medium | CHECKPOINT I #####
+I3 tamper detected 200/200
+
+--- I1 sketch lie detection ---
+ Lie_relative_norm   16  64  256
+              0.01 0.93 1.0  1.0
+              0.05 1.00 1.0  1.0
+              0.10 1.00 1.0  1.0
+              0.50 1.00 1.0  1.0
+
+--- I5 CUSUM ---
+ h     Attack  False_accusations_per_run  Attr_recall  Mean_change_point_error
+ 4       none                       1.15          NaN                      NaN
+ 4 label_flip                       0.90        0.905                    7.429
+ 4  sign_flip                       0.95        0.972                    7.500
+ 6       none                       0.30          NaN                      NaN
+ 6 label_flip                       0.50        0.872                    7.192
+ 6  sign_flip                       0.55        0.972                    7.500
+ 8       none                       0.15          NaN                      NaN
+ 8 label_flip                       0.10        0.821                    7.031
+ 8  sign_flip                       0.00        0.972                    7.500
+10       none                       0.15          NaN                      NaN
+10 label_flip                       0.00        0.686                    5.948
+10  sign_flip                       0.00        0.825                    6.255
+12       none                       0.10          NaN                      NaN
+12 label_flip                       0.00        0.643                    5.913
+12  sign_flip                       0.00        0.823                    6.295
+
+--- I6 norm bound ---
+  k  Slack  Empirical_false_rejection     JL_bound
+ 64   1.25                     0.0035 4.225374e-02
+128   1.25                     0.0000 1.785378e-03
+256   1.25                     0.0000 3.187575e-06
+512   1.25                     0.0000 1.016064e-11
+
+##### missing checkpoints (not run / failed): []

@@ -1,0 +1,14 @@
+# FogChain-IDS - Python packages used by notebooks/FogChain_IDS.ipynb
+# Versions of the Google Colab environment that produced the paper results
+# (Python 3.13.18, NVIDIA T4; PyTorch CUDA build of the same version).
+torch==2.14.1
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+xgboost==3.4.1
+lightgbm==4.6.0
+cryptography==50.0.2
+# remaining packages: Colab defaults at the time of the run
+scipy
+kagglehub
+matplotlib

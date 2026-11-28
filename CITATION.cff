@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "FogChain-IDS"
+type: software
+authors:
+  - family-names: Wahab
+    given-names: Sheikh Abdul
+  - family-names: Saadia
+    given-names: Ayesha
+    email: ayeshasaadia23@gmail.com
+  - family-names: Tariq
+    given-names: Noshina
+  - family-names: Rana
+    given-names: Muhammad Rizwan Rashid
+repository-code: "https://github.com/shiekhwahab795-alt/FogChain-IDS"
+license: MIT
+preferred-citation:
+  type: article
+  title: "FogChain-IDS: Scalable and Privacy-Preserving Federated Intrusion Detection With Accountable Robust Aggregation Under Secure Aggregation"
+  authors:
+    - family-names: Wahab
+      given-names: Sheikh Abdul
+    - family-names: Saadia
+      given-names: Ayesha
+    - family-names: Tariq
+      given-names: Noshina
+    - family-names: Rana
+      given-names: Muhammad Rizwan Rashid
+  journal: "IEEE Transactions on Information Forensics and Security"
+  year: 2026
+  notes: "Under review"
