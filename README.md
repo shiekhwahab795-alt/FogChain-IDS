@@ -3,14 +3,6 @@
 
 **FogChain-IDS: Scalable and Privacy-Preserving Federated Intrusion Detection With Accountable Robust Aggregation Under Secure Aggregation**
 
-Official code for the paper submitted to *IEEE Transactions on Information Forensics and Security (TIFS)*.
-
-> Sheikh Abdul Wahab†, Ayesha Saadia\*, Noshina Tariq†, Muhammad Rizwan Rashid Rana†
-> † Equal contribution · \* Corresponding author: ayeshasaadia23@gmail.com
-> Air University · FAST-NUCES · SZABIST University, Islamabad, Pakistan
-
----
-
 ## Overview
 
 FogChain-IDS is a **client → fog → cloud** federated intrusion-detection framework. It detects poisoning **while client updates stay hidden under secure aggregation**, records evidence on a permissioned blockchain, and uses that ledger to **find attackers after the fact and recover the model**.
@@ -139,19 +131,3 @@ Python 3.10+, PyTorch, scikit-learn (≥1.3, for HDBSCAN), XGBoost, LightGBM, cr
 - **v4.1 (2026-11-26):** noise-aware norm bound for noisy sketches; fixes to DP training (server step, constant client LR); Parts D and F recomputed.
 - **v4:** new audit (cohort-relative root trust, sketch-verified norm bound, CUSUM), new DP mode and poisoning protocol.
 
-## Citation
-
-```bibtex
-@article{wahab2026fogchain,
-  title   = {FogChain-IDS: Scalable and Privacy-Preserving Federated Intrusion Detection
-             With Accountable Robust Aggregation Under Secure Aggregation},
-  author  = {Wahab, Sheikh Abdul and Saadia, Ayesha and Tariq, Noshina and Rana, Muhammad Rizwan Rashid},
-  journal = {IEEE Transactions on Information Forensics and Security},
-  year    = {2026},
-  note    = {Under review}
-}
-```
-
-## Contact
-
-Ayesha Saadia: ayeshasaadia23@gmail.com
